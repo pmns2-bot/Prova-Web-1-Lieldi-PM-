@@ -4,7 +4,7 @@ session_start();
 require_once 'auth.php';
 
 $stmt = $pdo->query("SELECT * FROM tutores ORDER BY nome");
-tutores = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$tutores = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
