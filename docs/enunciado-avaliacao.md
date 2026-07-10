@@ -83,7 +83,7 @@ Atenção: o sistema desta avaliação possui outra temática e outros nomes de 
 
 ## 5. Instruções gerais
 
-1. Clone ou baixe o projeto disponibilizado pelo professor.
+1. Clone o projeto disponibilizado pelo professor.
 2. Importe o arquivo `banco/banco.sql` no MySQL.
 3. Verifique as configurações de conexão em `php/db.php`.
 4. Execute o comando abaixo para instalar as dependências:
@@ -101,7 +101,7 @@ Senha: 123456
 ```
 
 7. Corrija os problemas solicitados nas missões.
-8. Ao final, entregue o projeto completo conforme orientação do professor.
+8. Ao final, entregue o projeto completo por Git, conforme orientação da seção **Entrega**.
 
 ## 6. Missões da avaliação
 
@@ -212,12 +212,40 @@ Durante a implementação, observe os seguintes cuidados:
 
 ## 8. Entrega
 
-A entrega deverá conter o projeto com as correções e a implementação solicitada.
+A entrega deverá ser realizada por Git.
 
-A pasta `vendor/` não precisa ser entregue, pois ela pode ser recriada com:
+Cada aluno deverá criar um **novo repositório privado** em sua própria conta do GitHub para armazenar a solução da avaliação.
+
+Fluxo recomendado:
+
+1. Clone o repositório base da avaliação.
+2. Crie um novo repositório privado em sua conta do GitHub.
+3. Remova o remoto original do projeto clonado.
+4. Adicione o seu repositório privado como novo remoto.
+5. Faça commits com as correções e implementações realizadas.
+6. Envie o projeto corrigido para o seu repositório privado.
+7. Entregue o link do repositório e o hash do último commit dentro do prazo definido pelo professor.
+
+Comandos de referência:
+
+```bash
+git clone https://github.com/AlexandreSGV/avaliacao-pratica-web1-2026-1.git
+cd avaliacao-pratica-web1-2026-1
+
+git remote remove origin
+git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+
+git add .
+git commit -m "Resolução da avaliação prática"
+git push -u origin main
+```
+
+A pasta `vendor/` não precisa ser enviada, pois ela pode ser recriada com:
 
 ```bash
 composer install
 ```
+
+Não envie a solução por Pull Request para o repositório base da avaliação. A solução deve ficar no repositório privado individual do aluno.
 
 O professor poderá executar o projeto, importar o banco e testar as funcionalidades solicitadas nas missões.
