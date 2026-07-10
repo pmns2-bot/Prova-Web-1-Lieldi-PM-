@@ -1,4 +1,8 @@
-CREATE DATABASE petvet_web1;
+SET NAMES utf8mb4;
+SET CHARACTER SET utf8mb4;
+
+DROP DATABASE IF EXISTS petvet_web1;
+CREATE DATABASE petvet_web1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE petvet_web1;
 
@@ -6,14 +10,14 @@ CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE tutores (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
     email VARCHAR(100) NOT NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE pets (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -23,20 +27,20 @@ CREATE TABLE pets (
     data_nascimento DATE NOT NULL,
     tutor_id INT NOT NULL,
     FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE veterinarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     crmv VARCHAR(30) NOT NULL UNIQUE,
     especialidade VARCHAR(100) NOT NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE procedimentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     valor DECIMAL(10,2) NOT NULL
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE consultas (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -47,7 +51,7 @@ CREATE TABLE consultas (
     status VARCHAR(30) NOT NULL,
     FOREIGN KEY (pet_id) REFERENCES pets(id) ON DELETE CASCADE,
     FOREIGN KEY (veterinario_id) REFERENCES veterinarios(id) ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE consulta_procedimentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -56,7 +60,7 @@ CREATE TABLE consulta_procedimentos (
     quantidade INT NOT NULL DEFAULT 1,
     FOREIGN KEY (consulta_id) REFERENCES consultas(id) ON DELETE CASCADE,
     FOREIGN KEY (procedimento_id) REFERENCES procedimentos(id) ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO usuarios (username, password) VALUES
 ('admin', '$2y$12$Y5X4ppZSy1j2ZUSwzXmLLOISeCI1sazQfyj.bluwpO96j7SZc9BeG');
