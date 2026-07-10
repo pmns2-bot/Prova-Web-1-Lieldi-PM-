@@ -8,18 +8,18 @@ O enunciado com as missões está disponível em:
 
 Documentos complementares:
 
-- [Rubrica de correção](docs/rubrica-correcao.md)
 - [Instruções de submissão](docs/instrucoes-submissao.md)
+- [Pontuação e critério de correção](docs/rubrica-correcao.md)
 
 ---
 
 ## Instalação e execução no Windows usando Git Bash
 
-Estas instruções consideram que você está usando uma máquina Windows com Git Bash, PHP, Composer e MySQL disponíveis pela linha de comando.
+Estas instruções consideram que você está usando uma máquina Windows com terminal Bash, PHP, Composer e MySQL disponíveis pela linha de comando.
 
 ### 1. Clonar o projeto
 
-Abra o Git Bash na pasta onde deseja salvar o projeto e execute:
+Abra o terminal na pasta onde deseja salvar o projeto e execute:
 
 ```bash
 git clone https://github.com/AlexandreSGV/avaliacao-pratica-web1-2026-1.git
@@ -62,15 +62,7 @@ Confira os dados de conexão:
 $host = 'localhost';
 $db = 'petvet_web1';
 $user = 'root';
-$pass = '';
-```
-
-Se o MySQL da sua máquina usa senha, preencha a variável `$pass` com a senha correta.
-
-Exemplo:
-
-```php
-$pass = 'sua_senha_do_mysql';
+$pass = 'root';
 ```
 
 ### 5. Rodar o sistema
