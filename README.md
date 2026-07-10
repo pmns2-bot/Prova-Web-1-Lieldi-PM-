@@ -4,15 +4,15 @@ Projeto base para avaliação prática da disciplina **Desenvolvimento para Web 
 
 ## Contexto
 
-Este repositório armazenará um sistema parcialmente construído para uma avaliação prática. A proposta é simular uma tarefa de manutenção e evolução de software em um sistema simples de clínica veterinária.
+Este repositório armazena um sistema parcialmente construído para uma avaliação prática. A proposta é simular uma tarefa de manutenção e evolução de software em um sistema simples de clínica veterinária.
 
-Os alunos receberão um projeto com funcionalidades incompletas e alguns bugs intencionais relacionados a autenticação, sessão, CRUDs, relacionamentos 1-N, relacionamentos N-N e geração de PDF com Dompdf.
+Os alunos receberão um projeto com funcionalidades incompletas e alguns problemas relacionados a autenticação, sessão, CRUDs, relacionamentos 1-N, relacionamentos N-N e geração de PDF com Dompdf.
 
 ## Tema do sistema
 
 **Sistema PetVet — Controle de atendimentos veterinários**
 
-O sistema permitirá gerenciar:
+O sistema permite gerenciar:
 
 - tutores;
 - pets;
@@ -22,7 +22,7 @@ O sistema permitirá gerenciar:
 - associação entre consultas e procedimentos;
 - relatório de consulta em PDF.
 
-## Estrutura planejada
+## Estrutura do projeto
 
 ```text
 avaliacao-pratica-web1-2026-1/
@@ -69,8 +69,7 @@ avaliacao-pratica-web1-2026-1/
 │
 ├── docs/
 │   ├── enunciado-avaliacao.md
-│   ├── rubrica-correcao.md
-│   └── orientacoes-professor.md
+│   └── rubrica-correcao.md
 │
 ├── index.php
 ├── composer.json
@@ -111,6 +110,20 @@ composer install
 
 A pasta `vendor/` não deve ser versionada.
 
+## Documentos da avaliação
+
+O enunciado da avaliação está em:
+
+```text
+docs/enunciado-avaliacao.md
+```
+
+A rubrica de correção está em:
+
+```text
+docs/rubrica-correcao.md
+```
+
 ## Observação
 
-A estrutura e o estilo de codificação deverão seguir uma abordagem simples, procedural e próxima ao projeto `crud-basico-06`, usado como referência durante a disciplina.
+A estrutura e o estilo de codificação seguem uma abordagem simples, procedural e próxima ao projeto `crud-basico-06`, usado como referência durante a disciplina.
