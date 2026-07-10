@@ -8,6 +8,20 @@ Este repositório armazenará um sistema parcialmente construído para uma avali
 
 Os alunos receberão um projeto com funcionalidades incompletas e alguns bugs intencionais relacionados a autenticação, sessão, CRUDs, relacionamentos 1-N, relacionamentos N-N e geração de PDF com Dompdf.
 
+## Tema do sistema
+
+**Sistema PetVet — Controle de atendimentos veterinários**
+
+O sistema permitirá gerenciar:
+
+- tutores;
+- pets;
+- veterinários;
+- procedimentos;
+- consultas;
+- associação entre consultas e procedimentos;
+- relatório de consulta em PDF.
+
 ## Estrutura planejada
 
 ```text
@@ -63,6 +77,39 @@ avaliacao-pratica-web1-2026-1/
 ├── .gitignore
 └── README.md
 ```
+
+## Banco de dados
+
+O script inicial está em:
+
+```text
+banco/banco.sql
+```
+
+Banco utilizado:
+
+```text
+petvet_web1
+```
+
+Usuário inicial para testes:
+
+```text
+Usuário: admin
+Senha: 123456
+```
+
+## Dependências
+
+O projeto utiliza Composer e Dompdf.
+
+Após clonar o repositório, execute:
+
+```bash
+composer install
+```
+
+A pasta `vendor/` não deve ser versionada.
 
 ## Observação
 
