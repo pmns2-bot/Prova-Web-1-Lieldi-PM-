@@ -148,13 +148,3 @@ O token não aparece na tela enquanto você cola ou digita. Isso é normal.
 Depois pressione `Enter`.
 
 Se tudo estiver correto, o projeto será enviado para o seu repositório privado.
-
-## 11. Conferência final antes de entregar
-
-Antes de enviar o link ao professor, confira:
-
-- o repositório está privado;
-- o professor tem acesso ao repositório;
-- os arquivos corrigidos foram enviados;
-- o último commit aparece no GitHub;
-- o link entregue é do seu repositório privado, não do repositório base da avaliação;
