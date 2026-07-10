@@ -224,7 +224,8 @@ Fluxo recomendado:
 4. Adicione o seu repositório privado como novo remoto.
 5. Faça commits com as correções e implementações realizadas.
 6. Envie o projeto corrigido para o seu repositório privado.
-7. Entregue o link do repositório e o hash do último commit dentro do prazo definido pelo professor.
+7. Adicione o professor como colaborador do repositório privado ou garanta que o professor tenha acesso ao código entregue.
+8. Entregue o link do repositório e o hash do último commit dentro do prazo definido pelo professor.
 
 Comandos de referência:
 
