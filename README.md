@@ -91,6 +91,18 @@ Banco utilizado:
 petvet_web1
 ```
 
+Para importar o banco pelo terminal, use:
+
+```bash
+mysql --default-character-set=utf8mb4 -u root -p < banco/banco.sql
+```
+
+Se o MySQL estiver sem senha para o usuário `root`, use:
+
+```bash
+mysql --default-character-set=utf8mb4 -u root < banco/banco.sql
+```
+
 Usuário inicial para testes:
 
 ```text
