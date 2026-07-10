@@ -38,11 +38,7 @@ Esse comando cria a pasta `vendor/`, usada pelo Dompdf.
 
 ### 3. Importar o banco de dados
 
-Ainda na raiz do projeto, execute:
-
-```bash
-mysql -u root -p
-```
+Abra a linha de comando do mysql:
 
 Depois, digite a senha do MySQL quando ela for solicitada.
 
