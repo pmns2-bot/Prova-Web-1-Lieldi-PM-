@@ -2,7 +2,7 @@
 require_once 'db.php';
 session_start();
 
-$erro = '';
+
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
@@ -12,13 +12,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt->execute([$username]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if ($user && $password == $user['password']) {
+    if ($user && password_verify($password, $user['password'])) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username'];
         header('Location: /index.php');
         exit;
     } else {
-        $erro = 'Nome de usuário ou senha incorretos!';
+        echo 'Nome de usuário ou senha incorretos!';
     }
 }
 ?>
@@ -50,9 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <main>
         <h2>Login</h2>
 
-        <?php if ($erro): ?>
-            <p class="erro"><?= $erro ?></p>
-        <?php endif; ?>
+        
 
         <form method="POST">
             <label for="username">Nome de Usuário:</label>

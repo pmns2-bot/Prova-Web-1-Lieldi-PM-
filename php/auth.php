@@ -1,6 +1,8 @@
 <?php
+
+
 if (!isset($_SESSION['user_id'])) {
-    header('Location: /php/user-login.php');
+    header('Location: user-login.php');
     exit;
 }
 ?>

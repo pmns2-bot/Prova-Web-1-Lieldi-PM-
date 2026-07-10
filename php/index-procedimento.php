@@ -1,5 +1,6 @@
 <?php
 require_once 'db.php';
+session_start();
 require_once 'auth.php';
 
 $stmt = $pdo->query("SELECT * FROM procedimentos ORDER BY nome");

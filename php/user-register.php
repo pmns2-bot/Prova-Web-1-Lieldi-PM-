@@ -2,8 +2,6 @@
 require_once 'db.php';
 session_start();
 
-$mensagem = '';
-$erro = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
@@ -13,14 +11,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt->execute([$username]);
 
     if ($stmt->rowCount() > 0) {
-        $erro = 'Nome de usuário já existe!';
+        echo 'Nome de usuário já existe!';
     } else {
         $stmt = $pdo->prepare("INSERT INTO usuarios (username, password) VALUES (?, ?)");
 
         if ($stmt->execute([$username, $password])) {
             $mensagem = 'Usuário registrado com sucesso! Agora você pode fazer login.';
         } else {
-            $erro = 'Erro ao registrar usuário.';
+            echo  'Erro ao registrar usuário.';
         }
     }
 }

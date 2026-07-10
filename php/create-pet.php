@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $data_nascimento = $_POST['data_nascimento'];
     $tutor_id = $_POST['tutor_id'];
 
-    $stmt = $pdo->prepare("INSERT INTO pets (nome, especie, raca, data_nascimento, tutor_id) VALUES (?, ?, ?, ?, ?)");
+    $stmt = $pdo->prepare("INSERT INTO pets (nome, especie, raca, data_nascimento, tutor_id) VALUES (?, ?, ?, ?, )");
     if ($stmt->execute([$nome, $especie, $raca, $data_nascimento, $tutor_id])) {
         header('Location: index-pet.php');
     } else {
