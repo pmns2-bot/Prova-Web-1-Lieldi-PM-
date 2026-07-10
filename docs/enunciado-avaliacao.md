@@ -20,6 +20,8 @@ O sistema possui:
 - relacionamento N-N entre consultas e procedimentos;
 - uso do Composer e do Dompdf para geração de PDF.
 
+As instruções para baixar, configurar o banco e executar o sistema estão no arquivo `README.md` do repositório.
+
 ## 2. Referência permitida
 
 Durante a avaliação, você poderá consultar o projeto desenvolvido durante a disciplina:
@@ -32,67 +34,7 @@ Ele pode ser usado como referência para autenticação, sessão, CRUDs, relacio
 
 Atenção: o sistema da avaliação possui outros nomes de arquivos, tabelas e campos. Portanto, adapte a solução ao **Sistema PetVet**.
 
-## 3. Preparação do ambiente
-
-Clone o repositório da avaliação:
-
-```bash
-git clone https://github.com/AlexandreSGV/avaliacao-pratica-web1-2026-1.git
-cd avaliacao-pratica-web1-2026-1
-```
-
-Instale as dependências do projeto:
-
-```bash
-composer install
-```
-
-Importe o banco de dados no MySQL:
-
-```bash
-mysql --default-character-set=utf8mb4 -u root -p < banco/banco.sql
-```
-
-Se o MySQL estiver sem senha para o usuário `root`, use:
-
-```bash
-mysql --default-character-set=utf8mb4 -u root < banco/banco.sql
-```
-
-Banco utilizado:
-
-```text
-petvet_web1
-```
-
-Verifique a conexão com o banco em:
-
-```text
-php/db.php
-```
-
-Usuário inicial para teste:
-
-```text
-Usuário: admin
-Senha: 123456
-```
-
-Para rodar o projeto com o servidor embutido do PHP, execute na raiz do projeto:
-
-```bash
-php -S localhost:8000
-```
-
-Depois acesse no navegador:
-
-```text
-http://localhost:8000
-```
-
-Depois de configurar o ambiente, resolva as missões abaixo.
-
-## 4. Missões da avaliação
+## 3. Missões da avaliação
 
 ### Missão 1 — Corrigir o login do sistema
 
@@ -176,7 +118,7 @@ O relatório deve ser gerado com Dompdf e deve conter:
 
 O relatório deve ser acessado pelo link disponível na tela de detalhes da consulta.
 
-## 5. Cuidados esperados
+## 4. Cuidados esperados
 
 Durante a implementação:
 
@@ -188,39 +130,33 @@ Durante a implementação:
 - evite deixar mensagens de erro PHP aparecendo no navegador;
 - não altere desnecessariamente a estrutura do banco.
 
-## 6. Entrega por Git
+## 5. Entrega por Git
 
 A entrega deverá ser feita por Git em um **repositório privado próprio**.
 
 Fluxo de entrega:
 
-1. Clone o repositório base da avaliação.
-2. Crie um novo repositório privado na sua conta do GitHub.
-3. Remova o remoto original do projeto clonado.
-4. Adicione o seu repositório privado como novo remoto.
-5. Faça commits com as correções e implementações.
-6. Envie o projeto corrigido para o seu repositório privado.
-7. Adicione o professor como colaborador ou garanta acesso ao código.
-8. Entregue o link do repositório e o hash do último commit.
+1. Crie um novo repositório privado na sua conta do GitHub.
+2. Remova o remoto original do projeto clonado.
+3. Adicione o seu repositório privado como novo remoto.
+4. Faça commits com as correções e implementações.
+5. Envie o projeto corrigido para o seu repositório privado.
+6. Adicione o professor como colaborador ou garanta acesso ao código.
+7. Entregue o link do repositório e o hash do último commit.
 
 Comandos de referência:
 
 ```bash
-git clone https://github.com/AlexandreSGV/avaliacao-pratica-web1-2026-1.git
-cd avaliacao-pratica-web1-2026-1
-
 git remote remove origin
 git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
 
 git add .
 git commit -m "Resolução da avaliação prática"
 git push -u origin main
+
+git log --oneline -1
 ```
 
-A pasta `vendor/` não precisa ser enviada, pois pode ser recriada com:
-
-```bash
-composer install
-```
+A pasta `vendor/` não precisa ser enviada, pois pode ser recriada com `composer install`.
 
 Não envie a solução por Pull Request para o repositório base da avaliação. A solução deve ficar no repositório privado individual do aluno.
