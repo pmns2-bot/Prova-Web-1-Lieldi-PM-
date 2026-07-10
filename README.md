@@ -41,12 +41,12 @@ Esse comando cria a pasta `vendor/`, usada pelo Dompdf.
 Ainda na raiz do projeto, execute:
 
 ```bash
-mysql --default-character-set=utf8mb4 -u root -p < banco/banco.sql
+mysql -u root -p
 ```
 
 Depois, digite a senha do MySQL quando ela for solicitada.
 
-O script recria o banco `petvet_web1` e insere os dados iniciais.
+Copie e cole o conteúdo do arquivo banco/banco.sql para criar banco `petvet_web1` e insere os dados iniciais.
 
 ### 4. Ajustar a conexão com o banco
 
