@@ -1,141 +1,103 @@
 # Avaliação Prática Web I — 2026.1
 
-Projeto base para avaliação prática da disciplina **Desenvolvimento para Web I**.
+## Enunciado da avaliação
 
-## Contexto
+O enunciado com as missões está em:
 
-Este repositório armazena um sistema parcialmente construído para uma avaliação prática. A proposta é simular uma tarefa de manutenção e evolução de software em um sistema simples de clínica veterinária.
+[docs/enunciado-avaliacao.md](docs/enunciado-avaliacao.md)
 
-Os alunos receberão um projeto com funcionalidades incompletas e alguns problemas relacionados a autenticação, sessão, CRUDs, relacionamentos 1-N, relacionamentos N-N e geração de PDF com Dompdf.
+A rubrica de correção está em:
 
-## Tema do sistema
+[docs/rubrica-correcao.md](docs/rubrica-correcao.md)
 
-**Sistema PetVet — Controle de atendimentos veterinários**
+---
 
-O sistema permite gerenciar:
+## Instalação e execução no Windows usando Git Bash
 
-- tutores;
-- pets;
-- veterinários;
-- procedimentos;
-- consultas;
-- associação entre consultas e procedimentos;
-- relatório de consulta em PDF.
+Estas instruções consideram que o aluno está usando Windows com Git Bash, PHP, Composer e MySQL disponíveis pela linha de comando.
 
-## Estrutura do projeto
+### 1. Clonar o projeto
 
-```text
-avaliacao-pratica-web1-2026-1/
-│
-├── banco/
-│   └── banco.sql
-│
-├── css/
-│   └── style.css
-│
-├── php/
-│   ├── db.php
-│   ├── auth.php
-│   ├── user-login.php
-│   ├── user-register.php
-│   ├── logout.php
-│   │
-│   ├── index-tutor.php
-│   ├── create-tutor.php
-│   ├── edit-tutor.php
-│   ├── delete-tutor.php
-│   │
-│   ├── index-pet.php
-│   ├── create-pet.php
-│   ├── edit-pet.php
-│   ├── delete-pet.php
-│   │
-│   ├── index-veterinario.php
-│   ├── create-veterinario.php
-│   ├── edit-veterinario.php
-│   ├── delete-veterinario.php
-│   │
-│   ├── index-procedimento.php
-│   ├── create-procedimento.php
-│   ├── edit-procedimento.php
-│   ├── delete-procedimento.php
-│   │
-│   ├── index-consulta.php
-│   ├── create-consulta.php
-│   ├── edit-consulta.php
-│   ├── show-consulta.php
-│   ├── delete-consulta.php
-│   └── export-consulta-pdf.php
-│
-├── docs/
-│   ├── enunciado-avaliacao.md
-│   └── rubrica-correcao.md
-│
-├── index.php
-├── composer.json
-├── .gitignore
-└── README.md
+```bash
+git clone https://github.com/AlexandreSGV/avaliacao-pratica-web1-2026-1.git
+cd avaliacao-pratica-web1-2026-1
 ```
 
-## Banco de dados
+### 2. Instalar as dependências
 
-O script inicial está em:
-
-```text
-banco/banco.sql
+```bash
+composer install
 ```
 
-Banco utilizado:
+Esse comando cria a pasta `vendor/`, usada pelo Dompdf.
 
-```text
-petvet_web1
-```
+### 3. Importar o banco de dados
 
-Para importar o banco pelo terminal, use:
+Na raiz do projeto, execute:
 
 ```bash
 mysql --default-character-set=utf8mb4 -u root -p < banco/banco.sql
 ```
 
-Se o MySQL estiver sem senha para o usuário `root`, use:
+Depois informe a senha do MySQL quando ela for solicitada.
 
-```bash
-mysql --default-character-set=utf8mb4 -u root < banco/banco.sql
+O script recria o banco `petvet_web1` e insere os dados iniciais.
+
+### 4. Ajustar a conexão com o banco
+
+Abra o arquivo:
+
+```text
+php/db.php
 ```
 
-Usuário inicial para testes:
+Confira os dados de conexão:
+
+```php
+$host = 'localhost';
+$db = 'petvet_web1';
+$user = 'root';
+$pass = '';
+```
+
+Se o MySQL da sua máquina usa senha, preencha a variável `$pass` com a senha correta.
+
+### 5. Testar o banco
+
+Opcionalmente, entre no MySQL:
+
+```bash
+mysql --default-character-set=utf8mb4 -u root -p
+```
+
+E execute:
+
+```sql
+USE petvet_web1;
+SHOW TABLES;
+SELECT * FROM usuarios;
+exit;
+```
+
+### 6. Rodar o sistema
+
+Na raiz do projeto, execute:
+
+```bash
+php -S localhost:8000
+```
+
+Depois acesse:
+
+```text
+http://localhost:8000
+```
+
+### 7. Usuário inicial
 
 ```text
 Usuário: admin
 Senha: 123456
 ```
 
-## Dependências
-
-O projeto utiliza Composer e Dompdf.
-
-Após clonar o repositório, execute:
-
-```bash
-composer install
-```
-
-A pasta `vendor/` não deve ser versionada.
-
-## Documentos da avaliação
-
-O enunciado da avaliação está em:
-
-```text
-docs/enunciado-avaliacao.md
-```
-
-A rubrica de correção está em:
-
-```text
-docs/rubrica-correcao.md
-```
-
-## Observação
-
-A estrutura e o estilo de codificação seguem uma abordagem simples, procedural e próxima ao projeto `crud-basico-06`, usado como referência durante a disciplina.
+Observação: o funcionamento do login faz parte das missões da avaliação.
