@@ -46,7 +46,7 @@ mysql -u root -p
 
 Depois, digite a senha do MySQL quando ela for solicitada.
 
-Copie e cole o conteúdo do arquivo banco/banco.sql para criar banco `petvet_web1` e insere os dados iniciais.
+Copie e cole o conteúdo do arquivo **banco/banco.sql** para criar banco `petvet_web1` e insere os dados iniciais.
 
 ### 4. Ajustar a conexão com o banco
 
