@@ -47,10 +47,16 @@ Instale as dependências do projeto:
 composer install
 ```
 
-Importe o banco de dados no MySQL usando o arquivo:
+Importe o banco de dados no MySQL:
 
-```text
-banco/banco.sql
+```bash
+mysql --default-character-set=utf8mb4 -u root -p < banco/banco.sql
+```
+
+Se o MySQL estiver sem senha para o usuário `root`, use:
+
+```bash
+mysql --default-character-set=utf8mb4 -u root < banco/banco.sql
 ```
 
 Banco utilizado:
@@ -72,7 +78,19 @@ Usuário: admin
 Senha: 123456
 ```
 
-Depois de configurar o ambiente, acesse o sistema pelo navegador e resolva as missões abaixo.
+Para rodar o projeto com o servidor embutido do PHP, execute na raiz do projeto:
+
+```bash
+php -S localhost:8000
+```
+
+Depois acesse no navegador:
+
+```text
+http://localhost:8000
+```
+
+Depois de configurar o ambiente, resolva as missões abaixo.
 
 ## 4. Missões da avaliação
 
