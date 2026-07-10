@@ -28,19 +28,7 @@ As instruções de entrega estão no arquivo:
 docs/instrucoes-submissao.md
 ```
 
-## 2. Referência permitida
-
-Durante a avaliação, você poderá consultar o projeto desenvolvido durante a disciplina:
-
-```text
-crud-basico-06
-```
-
-Ele pode ser usado como referência para autenticação, sessão, CRUDs, relacionamentos, Composer e geração de PDF.
-
-Atenção: o sistema da avaliação possui outros nomes de arquivos, tabelas e campos. Portanto, adapte a solução ao **Sistema PetVet**.
-
-## 3. Missões da avaliação
+## 2. Missões da avaliação
 
 ### Missão 1 — Corrigir o login do sistema
 
@@ -124,19 +112,17 @@ O relatório deve ser gerado com Dompdf e deve conter:
 
 O relatório deve ser acessado pelo link disponível na tela de detalhes da consulta.
 
-## 4. Cuidados esperados
+## 3. Cuidados esperados
 
 Durante a implementação:
 
-- mantenha o estilo simples e procedural usado nos exemplos da disciplina;
 - use `require_once 'db.php';` quando precisar acessar o banco;
-- use `prepare()` e `execute()` em comandos SQL que recebam dados do usuário;
 - mantenha os nomes de campos coerentes com o banco de dados;
 - teste as funcionalidades após cada correção;
 - evite deixar mensagens de erro PHP aparecendo no navegador;
 - não altere desnecessariamente a estrutura do banco.
 
-## 5. Entrega
+## 4. Entrega
 
 A entrega deverá ser realizada por Git, em um repositório privado próprio.
 
