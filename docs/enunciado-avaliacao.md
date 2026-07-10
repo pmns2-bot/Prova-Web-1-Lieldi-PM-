@@ -6,61 +6,21 @@
 **Professor:** Alexandre Vianna  
 **Valor:** 10,0 pontos
 
-## 1. Contexto da atividade
+## 1. Objetivo da avaliação
 
-Você foi contratado como programador júnior para atuar na manutenção e evolução de um sistema Web simples chamado **Sistema PetVet**, utilizado por uma clínica veterinária.
+Você recebeu o **Sistema PetVet**, um sistema Web simples para uma clínica veterinária.
 
-O sistema já foi parcialmente desenvolvido por outro programador, mas algumas funcionalidades não estão funcionando corretamente. Sua tarefa será analisar o código existente, identificar os problemas e realizar as correções necessárias.
+O sistema já está parcialmente desenvolvido, mas possui problemas que precisam ser corrigidos. Sua tarefa é atuar como programador responsável pela manutenção do projeto, corrigindo os erros indicados nas missões e implementando um relatório em PDF.
 
-Além das correções, a clínica solicitou uma nova funcionalidade: a geração de um relatório em PDF com o resumo de uma consulta veterinária.
+O sistema possui:
 
-A atividade simula situações comuns no trabalho de desenvolvimento de software, como:
+- login de usuários;
+- CRUDs de tutores, pets, veterinários, procedimentos e consultas;
+- relacionamento 1-N entre tutores e pets;
+- relacionamento N-N entre consultas e procedimentos;
+- uso do Composer e do Dompdf para geração de PDF.
 
-- entender código já existente;
-- corrigir bugs;
-- trabalhar com banco de dados relacional;
-- manipular formulários;
-- corrigir relacionamentos entre tabelas;
-- utilizar sessão para controle de login;
-- utilizar dependências instaladas com Composer;
-- gerar relatório em PDF.
-
-## 2. Sistema utilizado na avaliação
-
-O sistema possui as seguintes entidades principais:
-
-| Entidade | Descrição |
-|---|---|
-| `usuarios` | Usuários que acessam o sistema |
-| `tutores` | Donos dos animais |
-| `pets` | Animais cadastrados na clínica |
-| `veterinarios` | Profissionais que realizam atendimentos |
-| `procedimentos` | Serviços realizados, como consulta, vacinação e exames |
-| `consultas` | Atendimentos realizados ou agendados |
-| `consulta_procedimentos` | Associação entre consultas e procedimentos |
-
-## 3. Relacionamentos importantes
-
-O sistema possui relacionamentos entre tabelas que devem funcionar corretamente.
-
-### Relacionamento 1-N
-
-Um tutor pode possuir vários pets.
-
-```text
-tutores 1 --- N pets
-```
-
-### Relacionamento N-N
-
-Uma consulta pode possuir vários procedimentos, e um procedimento pode aparecer em várias consultas.
-
-```text
-consultas N --- N procedimentos
-          via consulta_procedimentos
-```
-
-## 4. Referência permitida
+## 2. Referência permitida
 
 Durante a avaliação, você poderá consultar o projeto desenvolvido durante a disciplina:
 
@@ -68,164 +28,162 @@ Durante a avaliação, você poderá consultar o projeto desenvolvido durante a 
 crud-basico-06
 ```
 
-Esse projeto pode ser utilizado como referência para:
+Ele pode ser usado como referência para autenticação, sessão, CRUDs, relacionamentos, Composer e geração de PDF.
 
-- estrutura dos arquivos;
-- conexão com banco de dados;
-- CRUDs;
-- uso de sessão;
-- autenticação;
-- relacionamentos entre tabelas;
-- uso do Composer;
-- geração de PDF com Dompdf.
+Atenção: o sistema da avaliação possui outros nomes de arquivos, tabelas e campos. Portanto, adapte a solução ao **Sistema PetVet**.
 
-Atenção: o sistema desta avaliação possui outra temática e outros nomes de tabelas, campos e arquivos. Portanto, não basta copiar diretamente o código do projeto de referência. É necessário adaptar corretamente a solução ao **Sistema PetVet**.
+## 3. Preparação do ambiente
 
-## 5. Instruções gerais
+Clone o repositório da avaliação:
 
-1. Clone o projeto disponibilizado pelo professor.
-2. Importe o arquivo `banco/banco.sql` no MySQL.
-3. Verifique as configurações de conexão em `php/db.php`.
-4. Execute o comando abaixo para instalar as dependências:
+```bash
+git clone https://github.com/AlexandreSGV/avaliacao-pratica-web1-2026-1.git
+cd avaliacao-pratica-web1-2026-1
+```
+
+Instale as dependências do projeto:
 
 ```bash
 composer install
 ```
 
-5. Acesse o sistema pelo navegador.
-6. Utilize o usuário inicial de teste:
+Importe o banco de dados no MySQL usando o arquivo:
+
+```text
+banco/banco.sql
+```
+
+Banco utilizado:
+
+```text
+petvet_web1
+```
+
+Verifique a conexão com o banco em:
+
+```text
+php/db.php
+```
+
+Usuário inicial para teste:
 
 ```text
 Usuário: admin
 Senha: 123456
 ```
 
-7. Corrija os problemas solicitados nas missões.
-8. Ao final, entregue o projeto completo por Git, conforme orientação da seção **Entrega**.
+Depois de configurar o ambiente, acesse o sistema pelo navegador e resolva as missões abaixo.
 
-## 6. Missões da avaliação
+## 4. Missões da avaliação
 
 ### Missão 1 — Corrigir o login do sistema
 
-O sistema possui usuário cadastrado, mas o login não está funcionando corretamente.
+O login do sistema não está funcionando corretamente.
 
-Sua tarefa é corrigir a autenticação para que o usuário consiga acessar o sistema usando nome de usuário e senha.
+Ao final, o sistema deve permitir que o usuário faça login com a senha correta e impedir o acesso com senha incorreta.
 
-Ao final, o sistema deve atender aos seguintes critérios:
+Critérios:
 
-- usuário cadastrado consegue fazer login com a senha correta;
-- senha incorreta não permite acesso;
-- a senha deve ser validada corretamente a partir do hash armazenado no banco;
-- após login correto, o usuário deve ser redirecionado para a página inicial do sistema.
+- validar corretamente a senha digitada usando o hash salvo no banco;
+- gravar os dados necessários na sessão após login;
+- redirecionar o usuário para a página inicial após login correto.
 
 ### Missão 2 — Corrigir a proteção de páginas e o logout
 
-Algumas páginas internas devem ser acessadas apenas por usuários autenticados.
+Algumas páginas internas devem ser acessadas apenas por usuários autenticados. Além disso, o logout deve encerrar corretamente a sessão.
 
-Além disso, o botão de logout deve encerrar corretamente a sessão do usuário.
+Critérios:
 
-Ao final, o sistema deve atender aos seguintes critérios:
+- impedir acesso às páginas internas sem login;
+- corrigir o uso de sessão nas páginas protegidas;
+- fazer o logout encerrar a sessão corretamente;
+- impedir que o usuário continue acessando páginas internas após sair.
 
-- páginas internas não devem ser acessadas por usuários não autenticados;
-- páginas que usam dados de sessão devem funcionar corretamente;
-- ao clicar em logout, a sessão deve ser encerrada;
-- após o logout, o usuário não deve continuar acessando páginas internas sem fazer login novamente.
+### Missão 3 — Corrigir o cadastro e a edição de pets
 
-### Missão 3 — Corrigir o cadastro de pets
-
-A clínica precisa cadastrar pets vinculados aos seus respectivos tutores.
+Pets devem ficar vinculados aos seus respectivos tutores.
 
 O formulário de cadastro e edição de pets já existe, mas o vínculo entre pet e tutor não está sendo salvo corretamente.
 
-Ao final, o sistema deve atender aos seguintes critérios:
+Critérios:
 
-- o formulário de pet deve permitir selecionar um tutor;
-- o pet deve ser salvo com o tutor correto;
-- a edição de pet deve permitir alterar o tutor;
-- a listagem de pets deve continuar exibindo corretamente os dados do pet e do tutor.
+- permitir selecionar o tutor no formulário de pet;
+- salvar o pet com o tutor correto;
+- permitir alterar o tutor ao editar um pet;
+- manter a listagem de pets exibindo os dados do pet e do tutor.
 
 ### Missão 4 — Corrigir o vínculo entre consultas e procedimentos
 
-Uma consulta veterinária pode possuir vários procedimentos.
+Uma consulta veterinária pode ter vários procedimentos.
 
-O sistema permite selecionar procedimentos ao cadastrar uma consulta, mas os procedimentos selecionados não estão sendo associados corretamente à consulta.
+O sistema permite selecionar procedimentos ao cadastrar uma consulta, mas eles não estão sendo associados corretamente à consulta.
 
-Ao final, o sistema deve atender aos seguintes critérios:
+Critérios:
 
-- ao cadastrar uma consulta, os procedimentos selecionados devem ser gravados corretamente;
-- a tela de detalhes da consulta deve exibir os procedimentos vinculados;
-- os procedimentos devem estar associados à consulta correta;
-- o total da consulta deve ser calculado corretamente com base nos procedimentos e quantidades.
+- gravar corretamente os procedimentos selecionados ao cadastrar uma consulta;
+- associar os procedimentos à consulta correta;
+- exibir os procedimentos na tela de detalhes da consulta;
+- calcular corretamente o total da consulta.
 
 ### Missão 5 — Corrigir a edição dos procedimentos da consulta
 
-Ao editar uma consulta, o sistema não está atualizando corretamente os procedimentos associados.
+Ao editar uma consulta, os procedimentos associados não estão sendo atualizados corretamente.
 
-Ao final, o sistema deve atender aos seguintes critérios:
+Critérios:
 
-- ao editar uma consulta, os procedimentos escolhidos anteriormente devem ser atualizados corretamente;
-- procedimentos antigos que não foram selecionados novamente não devem permanecer vinculados;
-- procedimentos não devem aparecer duplicados após a edição;
-- a tela de detalhes deve refletir exatamente os procedimentos escolhidos na edição.
+- atualizar corretamente a lista de procedimentos da consulta;
+- remover vínculos antigos que não foram selecionados novamente;
+- evitar procedimentos duplicados após edição;
+- manter a tela de detalhes coerente com a edição realizada.
 
 ### Missão 6 — Implementar o relatório de consulta em PDF
 
-A clínica deseja gerar um relatório em PDF com o resumo completo de uma consulta veterinária.
-
-O arquivo base está disponível em:
+Complete o arquivo:
 
 ```text
 php/export-consulta-pdf.php
 ```
 
-Sua tarefa é completar esse arquivo usando o Dompdf.
-
-O relatório deve conter:
+O relatório deve ser gerado com Dompdf e deve conter:
 
 - título: **Relatório de Consulta Veterinária**;
 - data e hora da consulta;
-- status da consulta;
-- descrição ou observações da consulta;
+- status;
+- descrição ou observações;
 - dados do pet: nome, espécie e raça;
 - dados do tutor: nome, telefone e e-mail;
 - dados do veterinário: nome, CRMV e especialidade;
-- tabela com os procedimentos realizados;
-- valor unitário de cada procedimento;
-- quantidade;
-- subtotal;
-- valor total da consulta.
+- tabela com procedimentos realizados;
+- valor unitário, quantidade, subtotal e total da consulta.
 
-O relatório deve ser acessado a partir do link disponível na tela de detalhes da consulta.
+O relatório deve ser acessado pelo link disponível na tela de detalhes da consulta.
 
-## 7. Cuidados esperados no código
+## 5. Cuidados esperados
 
-Durante a implementação, observe os seguintes cuidados:
+Durante a implementação:
 
 - mantenha o estilo simples e procedural usado nos exemplos da disciplina;
-- utilize `require_once 'db.php';` quando precisar acessar o banco;
-- utilize sessão apenas quando necessário;
+- use `require_once 'db.php';` quando precisar acessar o banco;
 - use `prepare()` e `execute()` em comandos SQL que recebam dados do usuário;
 - mantenha os nomes de campos coerentes com o banco de dados;
 - teste as funcionalidades após cada correção;
 - evite deixar mensagens de erro PHP aparecendo no navegador;
-- não altere desnecessariamente a estrutura do banco, a menos que seja indispensável para corrigir a funcionalidade.
+- não altere desnecessariamente a estrutura do banco.
 
-## 8. Entrega
+## 6. Entrega por Git
 
-A entrega deverá ser realizada por Git.
+A entrega deverá ser feita por Git em um **repositório privado próprio**.
 
-Cada aluno deverá criar um **novo repositório privado** em sua própria conta do GitHub para armazenar a solução da avaliação.
-
-Fluxo recomendado:
+Fluxo de entrega:
 
 1. Clone o repositório base da avaliação.
-2. Crie um novo repositório privado em sua conta do GitHub.
+2. Crie um novo repositório privado na sua conta do GitHub.
 3. Remova o remoto original do projeto clonado.
 4. Adicione o seu repositório privado como novo remoto.
-5. Faça commits com as correções e implementações realizadas.
+5. Faça commits com as correções e implementações.
 6. Envie o projeto corrigido para o seu repositório privado.
-7. Adicione o professor como colaborador do repositório privado ou garanta que o professor tenha acesso ao código entregue.
-8. Entregue o link do repositório e o hash do último commit dentro do prazo definido pelo professor.
+7. Adicione o professor como colaborador ou garanta acesso ao código.
+8. Entregue o link do repositório e o hash do último commit.
 
 Comandos de referência:
 
@@ -241,12 +199,10 @@ git commit -m "Resolução da avaliação prática"
 git push -u origin main
 ```
 
-A pasta `vendor/` não precisa ser enviada, pois ela pode ser recriada com:
+A pasta `vendor/` não precisa ser enviada, pois pode ser recriada com:
 
 ```bash
 composer install
 ```
 
 Não envie a solução por Pull Request para o repositório base da avaliação. A solução deve ficar no repositório privado individual do aluno.
-
-O professor poderá executar o projeto, importar o banco e testar as funcionalidades solicitadas nas missões.
