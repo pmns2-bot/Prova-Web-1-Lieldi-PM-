@@ -22,6 +22,12 @@ O sistema possui:
 
 As instruções para baixar, configurar o banco e executar o sistema estão no arquivo `README.md` do repositório.
 
+As instruções de entrega estão no arquivo:
+
+```text
+docs/instrucoes-submissao.md
+```
+
 ## 2. Referência permitida
 
 Durante a avaliação, você poderá consultar o projeto desenvolvido durante a disciplina:
@@ -130,33 +136,12 @@ Durante a implementação:
 - evite deixar mensagens de erro PHP aparecendo no navegador;
 - não altere desnecessariamente a estrutura do banco.
 
-## 5. Entrega por Git
+## 5. Entrega
 
-A entrega deverá ser feita por Git em um **repositório privado próprio**.
+A entrega deverá ser realizada por Git, em um repositório privado próprio.
 
-Fluxo de entrega:
+Siga as instruções disponíveis em:
 
-1. Crie um novo repositório privado na sua conta do GitHub.
-2. Remova o remoto original do projeto clonado.
-3. Adicione o seu repositório privado como novo remoto.
-4. Faça commits com as correções e implementações.
-5. Envie o projeto corrigido para o seu repositório privado.
-6. Adicione o professor como colaborador ou garanta acesso ao código.
-7. Entregue o link do repositório e o hash do último commit.
-
-Comandos de referência:
-
-```bash
-git remote remove origin
-git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-
-git add .
-git commit -m "Resolução da avaliação prática"
-git push -u origin main
-
-git log --oneline -1
+```text
+docs/instrucoes-submissao.md
 ```
-
-A pasta `vendor/` não precisa ser enviada, pois pode ser recriada com `composer install`.
-
-Não envie a solução por Pull Request para o repositório base da avaliação. A solução deve ficar no repositório privado individual do aluno.
