@@ -1,8 +1,5 @@
-SET NAMES utf8mb4;
-SET CHARACTER SET utf8mb4;
-
 DROP DATABASE IF EXISTS petvet_web1;
-CREATE DATABASE petvet_web1 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE petvet_web1;
 
 USE petvet_web1;
 
@@ -10,14 +7,14 @@ CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE tutores (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     telefone VARCHAR(20) NOT NULL,
     email VARCHAR(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE pets (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -27,20 +24,20 @@ CREATE TABLE pets (
     data_nascimento DATE NOT NULL,
     tutor_id INT NOT NULL,
     FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE veterinarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     crmv VARCHAR(30) NOT NULL UNIQUE,
     especialidade VARCHAR(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE procedimentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     valor DECIMAL(10,2) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE consultas (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -51,7 +48,7 @@ CREATE TABLE consultas (
     status VARCHAR(30) NOT NULL,
     FOREIGN KEY (pet_id) REFERENCES pets(id) ON DELETE CASCADE,
     FOREIGN KEY (veterinario_id) REFERENCES veterinarios(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 CREATE TABLE consulta_procedimentos (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -60,7 +57,7 @@ CREATE TABLE consulta_procedimentos (
     quantidade INT NOT NULL DEFAULT 1,
     FOREIGN KEY (consulta_id) REFERENCES consultas(id) ON DELETE CASCADE,
     FOREIGN KEY (procedimento_id) REFERENCES procedimentos(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+);
 
 INSERT INTO usuarios (username, password) VALUES
 ('admin', '$2y$12$Y5X4ppZSy1j2ZUSwzXmLLOISeCI1sazQfyj.bluwpO96j7SZc9BeG');
@@ -79,22 +76,22 @@ INSERT INTO pets (nome, especie, raca, data_nascimento, tutor_id) VALUES
 ('Bob', 'Cachorro', 'Poodle', '2018-08-14', 4);
 
 INSERT INTO veterinarios (nome, crmv, especialidade) VALUES
-('Dra. Ana Beatriz', 'CRMV-PE 1234', 'Clínica Geral'),
-('Dr. Rafael Lima', 'CRMV-PE 5678', 'Dermatologia Veterinária'),
-('Dra. Letícia Rocha', 'CRMV-PE 9012', 'Ortopedia Veterinária');
+('Dra. Ana Beatriz', 'CRMV-PE 1234', 'Clinica Geral'),
+('Dr. Rafael Lima', 'CRMV-PE 5678', 'Dermatologia Veterinaria'),
+('Dra. Leticia Rocha', 'CRMV-PE 9012', 'Ortopedia Veterinaria');
 
 INSERT INTO procedimentos (nome, valor) VALUES
-('Consulta clínica', 120.00),
-('Vacinação', 90.00),
+('Consulta clinica', 120.00),
+('Vacinacao', 90.00),
 ('Exame de sangue', 150.00),
 ('Curativo', 60.00),
 ('Retorno', 50.00),
 ('Ultrassom', 180.00);
 
 INSERT INTO consultas (pet_id, veterinario_id, data_hora, descricao, status) VALUES
-(1, 1, '2026-06-10 09:00:00', 'Consulta de rotina e vacinação anual.', 'Realizada'),
-(2, 2, '2026-06-12 14:30:00', 'Avaliação de irritação na pele.', 'Realizada'),
-(3, 3, '2026-06-15 10:00:00', 'Avaliação após queda durante passeio.', 'Agendada');
+(1, 1, '2026-06-10 09:00:00', 'Consulta de rotina e vacinacao anual.', 'Realizada'),
+(2, 2, '2026-06-12 14:30:00', 'Avaliacao de irritacao na pele.', 'Realizada'),
+(3, 3, '2026-06-15 10:00:00', 'Avaliacao apos queda durante passeio.', 'Agendada');
 
 INSERT INTO consulta_procedimentos (consulta_id, procedimento_id, quantidade) VALUES
 (1, 1, 1),
